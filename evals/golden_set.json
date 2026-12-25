@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Why does Hybrid Search combine dense vector search and BM25?",
+    "expected_answer": "Dense vector search captures semantic similarity and paraphrases, while BM25 excels at exact lexical matching, acronyms, error codes, and proper nouns. Combining them yields higher recall and precision."
+  },
+  {
+    "question": "What problem does Reciprocal Rank Fusion (RRF) solve?",
+    "expected_answer": "RRF solves the problem of combining incompatible score scales between unbounded BM25 scores and bounded cosine similarity scores by fusing only rank positions."
+  },
+  {
+    "question": "What is the formula for Reciprocal Rank Fusion?",
+    "expected_answer": "RRF_score(d) = sum(w_i / (k + rank_i(d))), where k is a smoothing constant typically set to 60."
+  },
+  {
+    "question": "Which embedding model is used for local dense embeddings?",
+    "expected_answer": "all-MiniLM-L6-v2 from sentence-transformers (384 dimensions) is used locally with zero API cost."
+  },
+  {
+    "question": "Why does pgvector use HNSW indexing instead of IVFFlat?",
+    "expected_answer": "HNSW provides sub-linear approximate nearest neighbor search with >98% recall and <10ms latency without requiring a training step like IVFFlat."
+  },
+  {
+    "question": "How does the Semantic Caching layer work?",
+    "expected_answer": "It embeds the incoming query and checks the semantic_cache table in pgvector using cosine similarity. If similarity meets or exceeds the threshold (default 0.92), it returns the cached answer in under 25ms."
+  },
+  {
+    "question": "What is the default cosine similarity threshold for a semantic cache hit?",
+    "expected_answer": "The default similarity threshold is 0.92, configurable live between 0.80 and 0.99."
+  },
+  {
+    "question": "How does semantic caching differ from traditional Redis key-value caching?",
+    "expected_answer": "Exact-match caches miss when a user rephrases a question, whereas semantic caching matches paraphrased queries based on embedding cosine similarity."
+  },
+  {
+    "question": "What four latency stages are instrumented with time.perf_counter()?",
+    "expected_answer": "embed_ms, cache_check_ms, retrieval_ms, and llm_ttft_ms."
+  },
+  {
+    "question": "What happens when the strict latency budget is exceeded?",
+    "expected_answer": "The engine gracefully degrades by returning the top retrieved context chunks with budget_exceeded=true and degraded=true instead of failing."
+  },
+  {
+    "question": "What is the default latency budget in milliseconds?",
+    "expected_answer": "1500ms."
+  },
+  {
+    "question": "What three metrics does the LLM-as-a-Judge evaluation pipeline compute?",
+    "expected_answer": "Faithfulness, Answer Relevance, and Context Precision, each scored from 0.0 to 1.0."
+  },
+  {
+    "question": "What does the Faithfulness metric check?",
+    "expected_answer": "It checks whether all claims in the generated answer are strictly supported by the retrieved context and flags unsupported claims."
+  },
+  {
+    "question": "What does Context Precision measure?",
+    "expected_answer": "Whether the top-ranked retrieved chunks were actually useful for answering the user's query."
+  },
+  {
+    "question": "How can operators invalidate or bypass the semantic cache?",
+    "expected_answer": "They can set use_cache=false per request or call DELETE /api/cache to clear the semantic_cache table."
+  }
+]
